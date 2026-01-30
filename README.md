@@ -1,23 +1,28 @@
 # AI Financial Coach with Google ADK
 
-A comprehensive financial analysis application powered by Google's Agent Development Kit (ADK) and Gemini AI. This application uses multiple specialized AI agents to provide personalized financial advice for budgeting, savings, and debt management.
+A **multi-agent AI-powered financial analysis application** built using **Google’s Agent Development Kit (ADK)** and **Gemini AI**.
+The system coordinates multiple specialized agents to deliver **personalized insights for budgeting, savings planning, and debt management**.
 
-## Features
+---
 
-- **Budget Analysis**: Analyzes spending patterns and provides actionable recommendations
-- **Savings Strategy**: Creates personalized savings plans and emergency fund recommendations
-- **Debt Reduction**: Develops optimal debt payoff strategies using avalanche and snowball methods
-- **Interactive UI**: Clean, intuitive Streamlit interface with visualizations
-- **CSV Support**: Upload transaction data or enter expenses manually
+## ✨ Features
 
-## Project Structure
+* **Budget Analysis** – Analyzes spending patterns and generates actionable recommendations
+* **Savings Strategy** – Creates personalized savings plans and emergency fund guidance
+* **Debt Reduction** – Produces optimized debt payoff strategies using **Avalanche** and **Snowball** methods
+* **Interactive UI** – Clean Streamlit interface with Plotly visualizations
+* **Flexible Input** – Upload CSV transaction data or enter expenses manually
+
+---
+
+## 📁 Project Structure
 
 ```
 finance_advisor/
 ├── agents/
 │   ├── __init__.py
 │   ├── agent_config.py      # Agent configurations
-│   └── finance_system.py    # Main finance advisor system
+│   └── finance_system.py    # Multi-agent orchestration logic
 ├── models/
 │   ├── __init__.py
 │   └── schemas.py           # Pydantic data models
@@ -26,73 +31,84 @@ finance_advisor/
 │   ├── budget_display.py    # Budget analysis UI
 │   ├── savings_display.py   # Savings strategy UI
 │   ├── debt_display.py      # Debt reduction UI
-│   └── input_forms.py       # Input form components
+│   └── input_forms.py       # User input components
 ├── utils/
 │   ├── __init__.py
-│   └── helpers.py           # Utility functions
+│   └── helpers.py           # Utility & validation helpers
 ├── app.py                   # Main Streamlit application
-├── requirements.txt         # Python dependencies    
-└── README.md               # This file
+├── requirements.txt         # Python dependencies
+└── README.md                # Project documentation
 ```
 
-## Installation
 
-1. Clone the repository:
+## ⚙️ Installation
+
+1. **Clone the repository**
+
 ```bash
 git clone <repository-url>
 cd finance_advisor
 ```
 
-2. Create a virtual environment:
+2. **Create and activate a virtual environment**
+
 ```bash
 python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
+source venv/bin/activate   # Windows: venv\Scripts\activate
 ```
 
-3. Install dependencies:
+3. **Install dependencies**
+
 ```bash
 pip install -r requirements.txt
 ```
 
-4. Set up environment variables:
-```bash
-cp .env.example .env
-# Edit .env and add your Google API key
-```
+---
 
-## Configuration
+## 🔐 Configuration (IMPORTANT)
 
-Create a `.env` file in the project root with your Google API key:
+The application requires a **Google Gemini API key**, which is provided **via the Streamlit sidebar at runtime**.
 
-```
-GOOGLE_API_KEY=your_gemini_api_key_here
-```
+### How it works
 
-## Usage
+1. Launch the Streamlit app
+2. Enter your **Gemini API key** in the **sidebar input field**
+3. The key is used **only for the active session** and is **not stored or logged**
+
+---
+
+## ▶️ Usage
 
 Run the Streamlit application:
 
 ```bash
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
-The application will open in your default web browser at `http://localhost:8501`.
+The app will open at:
+`http://localhost:8501`
 
-### How to Use
+---
 
-1. **Enter Income & Household Info**: Provide your monthly income and number of dependants
-2. **Add Expenses**: Either upload a CSV file or manually enter expenses by category
-3. **Add Debts** (optional): Enter information about any debts you have
-4. **Analyze**: Click the "Analyze My Finances" button to get personalized recommendations
+## 🧭 How to Use
 
-### CSV Format
+1. **Enter Income & Household Info** – Monthly income and number of dependants
+2. **Add Expenses** – Upload a CSV file or enter expenses manually
+3. **Add Debts (Optional)** – Provide debt details for payoff analysis
+4. **Analyze** – Click **“Analyze My Finances”** to generate AI-powered insights
 
-If uploading transaction data, your CSV file should have the following columns:
-- `Date`: Transaction date (YYYY-MM-DD format)
-- `Category`: Expense category
-- `Amount`: Transaction amount (numeric)
+---
+
+## 📄 CSV Format
+
+If uploading transactions, the CSV must include:
+
+* `Date` – YYYY-MM-DD
+* `Category` – Expense category
+* `Amount` – Numeric value
 
 Example:
+
 ```csv
 Date,Category,Amount
 2025-11-01,Housing,1200.00
@@ -100,37 +116,58 @@ Date,Category,Amount
 2025-11-03,Transportation,45.00
 ```
 
-## AI Agents
+---
 
-The application uses three specialized agents:
+## 🤖 AI Agent Architecture
 
-1. **Budget Analysis Agent**: Analyzes spending patterns and identifies cost reduction opportunities
-2. **Savings Strategy Agent**: Creates personalized savings plans based on budget analysis
-3. **Debt Reduction Agent**: Develops optimal debt payoff strategies
+The system uses **three sequential AI agents**, each specializing in a specific financial domain:
 
-These agents work sequentially, with each agent building on the analysis of the previous one.
+1. **Budget Analysis Agent**
 
-## Components
+   * Categorizes expenses
+   * Identifies spending patterns and cost-saving opportunities
+
+2. **Savings Strategy Agent**
+
+   * Recommends emergency fund size
+   * Suggests savings allocations and automation techniques
+
+3. **Debt Reduction Agent**
+
+   * Generates optimized payoff strategies
+   * Compares Avalanche vs Snowball methods
+
+Each agent builds on the output of the previous one using shared state management.
+
+---
+
+## 🧩 Components Overview
 
 ### Models (`models/`)
-- Pydantic schemas for data validation and type safety
-- Defines structures for budget analysis, savings strategy, and debt reduction
+
+* Pydantic schemas for strict data validation
+* Ensures structured and reliable LLM outputs
 
 ### Agents (`agents/`)
-- Agent configuration and creation
-- Finance advisor system orchestration
-- Session management and data preprocessing
+
+* Multi-agent orchestration using Google ADK
+* Session management and financial data preprocessing
 
 ### UI (`ui/`)
-- Display components for analysis results
-- Input forms for user data collection
-- Visualization using Plotly
+
+* Modular Streamlit components
+* Interactive Plotly visualizations
 
 ### Utils (`utils/`)
-- Helper functions for data parsing
-- CSV validation and processing
-- JSON parsing utilities
 
-## Contributing
+* CSV parsing and validation
+* JSON handling and helper utilities
 
-Contributions are welcome! Please feel free to submit a Pull Request.
+---
+
+## 🤝 Contributing
+
+Contributions are welcome!
+Feel free to open an issue or submit a pull request.
+
+---

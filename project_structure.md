@@ -27,7 +27,6 @@ finance_advisor/
 │
 ├── app.py                          # Main Streamlit application
 ├── requirements.txt                # Python dependencies
-├── .env.example                    # Environment variable template
 ├── .gitignore                      # Git ignore rules
 └── README.md                       # Project documentation
 ```
@@ -104,15 +103,13 @@ All Pydantic models for data validation:
    pip install -r requirements.txt
    ```
 
-2. Set up environment:
-   ```bash
-   cp .env.example .env
-   # Add your GOOGLE_API_KEY to .env
-   ```
-
-3. Run the application:
+2. Run the application:
    ```bash
    streamlit run app.py
+   ```
+3. Set up environment:
+   ```bash
+   # Add your GOOGLE_API_KEY to side bar
    ```
 
 ## Adding New Features
